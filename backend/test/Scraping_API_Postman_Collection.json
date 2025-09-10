@@ -1,0 +1,196 @@
+{
+  "info": {
+    "name": "Ancient Remedies - Scraping API",
+    "description": "API endpoints for web scraping and Shopify storage",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001/api",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "your-jwt-token-here",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Test Articles",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/shopify/test/scraped-articles?limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopify", "test", "scraped-articles"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Test Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/shopify/test/scraped-products?limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopify", "test", "scraped-products"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scrape and Store Articles",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5,\n  \"forceUpdate\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopify/scrape/articles",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopify", "scrape", "articles"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scrape and Store Products",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 10,\n  \"forceUpdate\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopify/scrape/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopify", "scrape", "products"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scrape Articles (No Force Update)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 3,\n  \"forceUpdate\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopify/scrape/articles",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopify", "scrape", "articles"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scrape Products (No Force Update)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5,\n  \"forceUpdate\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopify/scrape/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopify", "scrape", "products"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
